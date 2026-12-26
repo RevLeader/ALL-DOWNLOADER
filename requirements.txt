@@ -1,6 +1,6 @@
 fastapi>=0.110
 uvicorn[standard]>=0.29
-yt-dlp>=2024.1.1
+yt-dlp[default,deno]>=2026.6.9
 
 # Added for the Postgres + R2 + login upgrade
 sqlalchemy>=2.0
