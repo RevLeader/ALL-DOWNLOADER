@@ -295,7 +295,7 @@ def build_ydl_opts(job: Job, req: DownloadRequest) -> dict:
         "postprocessor_hooks": [lambda d: _postprocessor_hook(job, d)],
         "logger": job_logger,
         "quiet": True,
-        "no_warnings": True,
+        "no_warnings": False,
         "ignoreerrors": True,
         "trim_file_name": 120,
         "retries": float("inf"),
@@ -354,13 +354,11 @@ def build_ydl_opts(job: Job, req: DownloadRequest) -> dict:
     resolved_cookie = auto_cookie_file(job.url)
     if resolved_cookie:
         opts["cookiefile"] = resolved_cookie
-        opts["no_warnings"] = True
         job.add_log("Using saved login for this site.")
     elif req.cookies_file:
         cookie_path = Path(req.cookies_file)
         if cookie_path.exists():
             opts["cookiefile"] = str(cookie_path)
-            opts["no_warnings"] = True
         else:
             job.add_log(f"Warning: cookies file '{req.cookies_file}' not found, continuing without it.")
 

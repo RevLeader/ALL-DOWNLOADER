@@ -1063,10 +1063,10 @@ el('logout-btn').addEventListener('click', async () => {
 // ── Health ──
 async function checkHealth() {
   try {
-    const res = await fetch('/api/health');
+    const res = await fetch('/api/health', { cache: 'no-store' });
     if (!res.ok) throw new Error();
     const data = await res.json();
-    el('version-text').textContent = `v${data.yt_dlp_version}`;
+    el('version-text').textContent = data.yt_dlp_version ? `v${data.yt_dlp_version}` : 'version unavailable';
     el('rec-dot').classList.remove('offline');
   } catch {
     el('version-text').textContent = 'server offline';
